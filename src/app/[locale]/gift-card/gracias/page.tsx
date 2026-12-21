@@ -18,7 +18,7 @@ const COPY = {
     print: 'Imprimir o guardar como PDF',
     pendingTitle: 'Estamos confirmando tu pago',
     pendingBody: 'En cuanto Stripe lo confirme, te llega la gift card por email. Puedes recargar esta página en un minuto.',
-    how: 'Para usarla: entra a book.hidopastudio.com, elige tu sesión de exteriores y escribe el código al pagar.',
+    how: 'Para usarla: entra a book.hidopastudio.com, elige tu sesión de exteriores y escribe el código al pagar. Vale solo para sesiones de fotos (primavera, verano, otoño, Navidad y familiares), no para eventos, a no más de 10 millas de DC.',
   },
   en: {
     title: 'Thank you! Your gift card is ready.',
@@ -26,7 +26,7 @@ const COPY = {
     print: 'Print or save as PDF',
     pendingTitle: "We're confirming your payment",
     pendingBody: 'As soon as Stripe confirms it, the gift card arrives by email. You can reload this page in a minute.',
-    how: 'To use it: go to book.hidopastudio.com, choose an outdoor session and enter the code at checkout.',
+    how: 'To use it: go to book.hidopastudio.com, choose an outdoor session and enter the code at checkout. Photo sessions only (spring, summer, fall, Christmas and family), not events, within 10 miles of DC.',
   },
 } as const;
 
@@ -76,7 +76,7 @@ export default async function GiftCardThanksPage({
               <h1 className="font-display text-[clamp(30px,5vw,48px)] font-black leading-[1.05] tracking-[-0.02em]">{t.title}</h1>
               <p className="mt-3 font-body text-[15px] text-ink/70">{t.body}</p>
             </div>
-            <div className="mt-8">
+            <div className="mt-14">
               <GiftCardVisual
                 locale={card.locale}
                 recipientName={card.recipientName}

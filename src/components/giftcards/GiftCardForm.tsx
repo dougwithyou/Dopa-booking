@@ -11,7 +11,6 @@ type Copy = {
   processing: string;
   error: string;
   closed: string;
-  secure: string;
 };
 
 const inputCls =
@@ -93,7 +92,6 @@ export function GiftCardForm({ locale, copy }: { locale: 'es' | 'en'; copy: Copy
         {loading ? copy.processing : copy.submit}
       </button>
       {error && <p className="font-body text-sm text-alert">{error}</p>}
-      <p className="text-center font-body text-xs text-ink/50">{copy.secure}</p>
     </form>
   );
 }

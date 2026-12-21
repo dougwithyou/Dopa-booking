@@ -23,12 +23,22 @@ export function GiftCardVisual({
     </div>
   );
   return (
+    <div className="relative w-full">
     <div className="relative aspect-[7/4] w-full overflow-hidden rounded-2xl bg-[#0b0b0b] p-[6%] text-white shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)]">
       <img
         src="/brand/hi-dopa-studio-icon-white.png"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute -right-[12%] top-[8%] h-[95%] opacity-[0.06]"
+      />
+      {/* Satin ribbon wrapped around the card, like a wrapped gift. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-[85%] top-0 z-10 w-[5.5%] shadow-[0_0_12px_rgba(0,0,0,0.6)]"
+        style={{
+          background:
+            'linear-gradient(90deg, #8d8d8d 0%, #e6e6e6 16%, #ffffff 34%, #d4d4d4 60%, #f2f2f2 82%, #8a8a8a 100%)',
+        }}
       />
       <div className="relative flex h-full flex-col">
         <BrandLogo className="h-[9%] min-h-[14px] text-white" />
@@ -52,6 +62,14 @@ export function GiftCardVisual({
           {es ? 'Válida hasta el 31 de diciembre de 2027 · Reserva en book.hidopastudio.com' : 'Valid until December 31, 2027 · Book at book.hidopastudio.com'}
         </div>
       </div>
+    </div>
+      {/* Bow made from a generated satin-bow photo (cut out, transparent). */}
+      <img
+        src="/brand/gift-bow.webp"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[76.25%] top-[-9%] z-20 w-[23%] drop-shadow-[0_8px_14px_rgba(0,0,0,0.35)]"
+      />
     </div>
   );
 }
