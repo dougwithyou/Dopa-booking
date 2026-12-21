@@ -13,6 +13,7 @@ import { LocationStep } from './LocationStep';
 import { DateTimeStep } from './DateTimeStep';
 import { ContactStep } from './ContactStep';
 import { CheckoutStep } from './CheckoutStep';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export type CheckoutOffer = {
   /** Landing page list price, before any discount. */
@@ -61,7 +62,9 @@ export function BookingFlow({
         href={`/l/${slug}`}
         className="mb-8 inline-block font-body text-xs font-semibold uppercase tracking-[0.14em] text-ink/50 hover:text-ink"
       >
-        ← Dopa Studio
+        <span className="inline-flex items-center gap-2">
+          ← <BrandLogo className="h-5" />
+        </span>
       </Link>
 
       <h1 className="sr-only">{t('title')}</h1>

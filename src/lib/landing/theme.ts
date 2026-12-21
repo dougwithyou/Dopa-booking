@@ -5,13 +5,13 @@ import type { LandingPageTheme } from '@/types/db';
 // by the admin color pickers so "unset" shows the real fallback rather than
 // an empty swatch.
 export const DEFAULT_THEME_COLORS: Required<LandingPageTheme> = {
-  ink: '#221c17',
-  parchment: '#f3ece0',
-  parchment_dim: '#e9e0d0',
-  clay: '#9c4a2c',
-  moss: '#5b6b4d',
-  gold: '#b8873b',
-  wine: '#4a2226',
+  ink: '#141414',
+  parchment: '#ffffff',
+  parchment_dim: '#f2f2f2',
+  clay: '#141414',
+  moss: '#5c5c5c',
+  gold: '#767676',
+  wine: '#2b2b2b',
 };
 
 export const THEME_COLOR_LABELS: Record<keyof LandingPageTheme, string> = {
@@ -43,10 +43,35 @@ export type ThemePreset = {
 };
 
 // Ready-made palettes shown as swatch cards in the admin so picking a look
-// doesn't require tuning 7 colors by hand. "Classic Parchment" mirrors the
-// brand defaults; the others swap the full set together for a cohesive feel.
+// doesn't require tuning 7 colors by hand. "Hi Dopa Studio" mirrors the
+// brand defaults (black, gray, white); "Classic Parchment" keeps the old warm
+// look; the others swap the full set together for a cohesive feel.
 export const THEME_PRESETS: ThemePreset[] = [
-  { name: 'Classic Parchment', colors: { ...DEFAULT_THEME_COLORS } },
+  { name: 'Hi Dopa Studio', colors: { ...DEFAULT_THEME_COLORS } },
+  {
+    name: 'Hi Dopa Studio Dark',
+    colors: {
+      ink: '#f5f5f5',
+      parchment: '#111111',
+      parchment_dim: '#1c1c1c',
+      clay: '#ffffff',
+      moss: '#a3a3a3',
+      gold: '#9e9e9e',
+      wine: '#2b2b2b',
+    },
+  },
+  {
+    name: 'Classic Parchment',
+    colors: {
+      ink: '#221c17',
+      parchment: '#f3ece0',
+      parchment_dim: '#e9e0d0',
+      clay: '#9c4a2c',
+      moss: '#5b6b4d',
+      gold: '#b8873b',
+      wine: '#4a2226',
+    },
+  },
   {
     name: 'Midnight Wine',
     colors: {

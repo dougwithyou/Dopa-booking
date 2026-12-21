@@ -12,6 +12,7 @@ import { renderDuo } from '@/components/landing/Duo';
 import { Photo } from '@/components/landing/Photo';
 import { LocaleSwitch } from '@/components/landing/LocaleSwitch';
 import { SessionRequestForm } from '@/components/catalog/SessionRequestForm';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export const dynamic = 'force-dynamic';
 
@@ -60,7 +61,7 @@ export default async function SessionCatalogPage({ params: { locale } }: { param
   return (
     <main className="min-h-screen bg-parchment text-ink">
       <div className="flex items-center justify-between px-[6vw] py-[22px]">
-        <span className="font-display text-[15px] font-black uppercase tracking-[0.04em]">Dopa Studio</span>
+        <BrandLogo className="h-7" />
         <span className="font-body text-[10px] uppercase tracking-[0.18em] [&_a]:border-ink/30">
           <LocaleSwitch locale={loc} />
         </span>
@@ -71,7 +72,7 @@ export default async function SessionCatalogPage({ params: { locale } }: { param
         <h1 className="mt-3.5 font-display text-[clamp(38px,7vw,72px)] font-black leading-[1.02]">
           {renderDuo(t('title'))}
         </h1>
-        <p className="mt-4 max-w-[46ch] font-body text-[15px] font-light leading-[1.7] text-[#4b4239]">{t('lead')}</p>
+        <p className="mt-4 max-w-[46ch] font-body text-[15px] font-light leading-[1.7] text-[#474747]">{t('lead')}</p>
       </header>
 
       {pages.length === 0 ? (
@@ -106,9 +107,9 @@ export default async function SessionCatalogPage({ params: { locale } }: { param
                       {t('discountBadge', { value: formatDiscountValue(discount), code: discount.code })}
                     </span>
                   )}
-                  <div className="absolute inset-x-5 bottom-5 text-[#f8f1e4]">
+                  <div className="absolute inset-x-5 bottom-5 text-[#fafafa]">
                     {eyebrow && (
-                      <span className="font-body text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f3d9a0]">
+                      <span className="font-body text-[10px] font-semibold uppercase tracking-[0.24em] text-[#e5e5e5]">
                         {eyebrow}
                       </span>
                     )}
@@ -116,11 +117,11 @@ export default async function SessionCatalogPage({ params: { locale } }: { param
                   </div>
                 </div>
                 <div className="px-5 pb-6 pt-[18px]">
-                  {sub && <p className="line-clamp-2 font-body text-sm font-light leading-relaxed text-[#4b4239]">{sub}</p>}
+                  {sub && <p className="line-clamp-2 font-body text-sm font-light leading-relaxed text-[#474747]">{sub}</p>}
                   <div className="mt-4 flex items-center justify-between gap-3">
                     {page.show_price && base > 0 ? (
-                      <div className="font-body text-[13px] text-[#6b6055]">
-                        {price < base && <s className="mr-1.5 text-[#a59b90]">{money(base, page.currency)}</s>}
+                      <div className="font-body text-[13px] text-[#666666]">
+                        {price < base && <s className="mr-1.5 text-[#a3a3a3]">{money(base, page.currency)}</s>}
                         <b className="font-display text-[22px] font-black text-ink">{money(price, page.currency)}</b>
                         <br />
                         {t('upTo', { count: page.included_people })}
@@ -145,7 +146,7 @@ export default async function SessionCatalogPage({ params: { locale } }: { param
           <h2 className="mt-3 font-display text-[clamp(28px,4.5vw,44px)] font-black leading-[1.1]">
             {renderDuo(t('requestTitle'))}
           </h2>
-          <p className="mb-8 mt-3 max-w-[50ch] font-body text-[15px] font-light leading-[1.7] text-[#4b4239]">
+          <p className="mb-8 mt-3 max-w-[50ch] font-body text-[15px] font-light leading-[1.7] text-[#474747]">
             {t('requestLead')}
           </p>
           <SessionRequestForm
@@ -167,7 +168,7 @@ export default async function SessionCatalogPage({ params: { locale } }: { param
         </div>
       </section>
 
-      <footer className="border-t border-ink/10 px-[6vw] py-8 font-body text-[10px] uppercase tracking-[0.12em] text-[#7a7168]">
+      <footer className="border-t border-ink/10 px-[6vw] py-8 font-body text-[10px] uppercase tracking-[0.12em] text-[#737373]">
         hidopastudio.com · @hidopastudio · Washington DC / MD / VA
       </footer>
     </main>

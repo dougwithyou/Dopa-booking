@@ -6,6 +6,7 @@ import { adminDb, fetchInvoiceByToken } from '@/lib/invoices/server';
 import { fetchLocation, fetchSlot, fetchStudio } from '@/app/api/_lib/payments';
 import { invoiceNumberLabel, lineTotalCents, subtotalCents } from '@/lib/invoices/totals';
 import { PayInvoiceButton } from '@/components/invoices/PayInvoiceButton';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -94,9 +95,7 @@ export default async function InvoicePage({
     <main className="min-h-screen bg-parchment px-[6vw] py-14">
       <div className="mx-auto max-w-xl">
         <div className="mb-8 flex items-center justify-between">
-          <span className="font-display text-sm font-black uppercase tracking-[0.14em] text-clay">
-            {studio?.name ?? 'Dopa Studio'}
-          </span>
+          <BrandLogo alt={studio?.name ?? 'Hi Dopa Studio'} className="h-7 text-ink" />
           <span
             className={`px-3 py-1 font-body text-[11px] font-semibold uppercase tracking-[0.12em] ${
               invoice.status === 'paid'
@@ -153,7 +152,7 @@ export default async function InvoicePage({
           {invoice.due_date && payable && (
             <div className="flex justify-between gap-4">
               <dt className="text-ink/50">{t.due}</dt>
-              <dd className={`text-right ${overdue ? 'font-semibold text-wine' : 'text-ink'}`}>
+              <dd className={`text-right ${overdue ? 'font-semibold text-alert' : 'text-ink'}`}>
                 {new Intl.DateTimeFormat(locale === 'es' ? 'es-US' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(
                   new Date(`${invoice.due_date}T00:00:00Z`)
                 )}

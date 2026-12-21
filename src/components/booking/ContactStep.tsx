@@ -116,7 +116,7 @@ export function ContactStep({
           />
         </label>
 
-        {error && <p className="font-body text-sm text-wine">{error}</p>}
+        {error && <p className="font-body text-sm text-alert">{error}</p>}
 
         <div className="flex flex-wrap items-center gap-5 pt-2">
           <button

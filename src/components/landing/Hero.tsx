@@ -52,7 +52,7 @@ export function Hero({
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(20,15,12,0.15) 0%, rgba(20,15,12,0.05) 35%, rgba(20,15,12,0.85) 100%)',
+            'linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 35%, rgba(0,0,0,0.85) 100%)',
         }}
       />
 
@@ -66,7 +66,7 @@ export function Hero({
           {headline}
         </h1>
         {subheadline && (
-          <p className="hero-reveal-3 mt-5 max-w-[44ch] font-body text-[15px] font-light leading-[1.7] text-[#e6ddcd]">
+          <p className="hero-reveal-3 mt-5 max-w-[44ch] font-body text-[15px] font-light leading-[1.7] text-[#e6e6e6]">
             {subheadline}
           </p>
         )}
@@ -87,7 +87,7 @@ export function Hero({
       </div>
 
       <div
-        className="hero-scroll-cue absolute bottom-[26px] right-[6vw] z-[2] flex items-center gap-2.5 font-body text-[10px] uppercase tracking-[0.2em] text-[#e6ddcd] opacity-75 after:block after:h-[46px] after:w-px after:bg-[#e6ddcd]"
+        className="hero-scroll-cue absolute bottom-[26px] right-[6vw] z-[2] flex items-center gap-2.5 font-body text-[10px] uppercase tracking-[0.2em] text-[#e6e6e6] opacity-75 after:block after:h-[46px] after:w-px after:bg-[#e6e6e6]"
         style={{ writingMode: 'vertical-rl' }}
       >
         {scrollCueLabel}

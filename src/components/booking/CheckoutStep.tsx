@@ -151,7 +151,7 @@ export function CheckoutStep({
 
       {expired ? (
         <div>
-          <p className="mb-4 font-body text-sm text-wine">{t('expired')}</p>
+          <p className="mb-4 font-body text-sm text-alert">{t('expired')}</p>
           <button
             type="button"
             onClick={onExpired}
@@ -355,11 +355,11 @@ export function CheckoutStep({
                   </button>
                 </form>
               )}
-              {codeError && <p className="mt-2 text-xs text-wine">{codeError}</p>}
+              {codeError && <p className="mt-2 text-xs text-alert">{codeError}</p>}
             </div>
           </section>
 
-          {error && <p className="mb-4 font-body text-sm text-wine">{error}</p>}
+          {error && <p className="mb-4 font-body text-sm text-alert">{error}</p>}
 
           <button
             type="button"

@@ -103,7 +103,7 @@ export function GalleryLightbox({
               <span
                 className="pointer-events-none absolute inset-0 z-[1] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                 style={{
-                  background: 'linear-gradient(180deg, rgba(20,15,12,0) 55%, rgba(20,15,12,0.55) 100%)',
+                  background: 'linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)',
                 }}
               />
               {photo.tag && (
@@ -120,7 +120,7 @@ export function GalleryLightbox({
       <div
         className="fixed inset-0 z-[100] flex items-center justify-center px-[6vw] py-[8vh] transition-opacity duration-300"
         style={{
-          background: 'rgba(17,13,10,0.94)',
+          background: 'rgba(10,10,10,0.94)',
           opacity: openIndex !== null ? 1 : 0,
           visibility: openIndex !== null ? 'visible' : 'hidden',
         }}

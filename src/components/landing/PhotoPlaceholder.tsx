@@ -3,19 +3,19 @@
 // doesn't have a real photo yet (e.g. a landing page an admin hasn't
 // finished uploading images for) so the page still reads as fully designed.
 const GRADIENTS = [
-  'radial-gradient(120% 90% at 30% 20%, #6b4a2e 0%, #2c1c14 60%), linear-gradient(160deg,#4a2f1d,#1c130d)',
-  'linear-gradient(150deg,#8a5a34 0%, #3a2417 70%)',
-  'radial-gradient(100% 100% at 70% 30%, #a06a3c 0%, #3d2617 65%)',
-  'linear-gradient(200deg,#5b3d24 0%, #201410 75%)',
-  'radial-gradient(120% 90% at 20% 80%, #b8873b 0%, #2c1c14 65%)',
-  'linear-gradient(135deg,#734c2a 0%, #241811 70%)',
-  'radial-gradient(100% 100% at 50% 50%, #8f5a35 0%, #2a1b12 70%)',
-  'linear-gradient(170deg,#a8763f 0%, #33200f 70%)',
-  'radial-gradient(110% 90% at 80% 20%, #7a4e2c 0%, #241610 65%)',
-  'linear-gradient(160deg,#c99a4e 0%, #3a2414 75%)',
-  'radial-gradient(100% 100% at 25% 75%, #96602f 0%, #1f140e 65%)',
-  'linear-gradient(140deg,#6a4527 0%, #17100b 70%)',
-  'radial-gradient(120% 90% at 60% 30%, #b8873b 0%, #26180f 65%)',
+  'radial-gradient(120% 90% at 30% 20%, #515151 0%, #202020 60%), linear-gradient(160deg,#353535,#151515)',
+  'linear-gradient(150deg,#646464 0%, #292929 70%)',
+  'radial-gradient(100% 100% at 70% 30%, #757575 0%, #2b2b2b 65%)',
+  'linear-gradient(200deg,#434343 0%, #171717 75%)',
+  'radial-gradient(120% 90% at 20% 80%, #8d8d8d 0%, #202020 65%)',
+  'linear-gradient(135deg,#545454 0%, #1b1b1b 70%)',
+  'radial-gradient(100% 100% at 50% 50%, #666666 0%, #1e1e1e 70%)',
+  'linear-gradient(170deg,#7f7f7f 0%, #242424 70%)',
+  'radial-gradient(110% 90% at 80% 20%, #575757 0%, #1a1a1a 65%)',
+  'linear-gradient(160deg,#9f9f9f 0%, #292929 75%)',
+  'radial-gradient(100% 100% at 25% 75%, #6b6b6b 0%, #171717 65%)',
+  'linear-gradient(140deg,#4d4d4d 0%, #121212 70%)',
+  'radial-gradient(120% 90% at 60% 30%, #8d8d8d 0%, #1b1b1b 65%)',
 ];
 
 export function placeholderGradient(seed: number): string {

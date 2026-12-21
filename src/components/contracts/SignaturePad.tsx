@@ -38,7 +38,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, { className?: string 
         ref={(el) => {
           padRef.current = el;
         }}
-        penColor="#221c17"
+        penColor="#141414"
         canvasProps={{ className: 'h-40 w-full touch-none' }}
         onEnd={() => setEmpty(padRef.current?.isEmpty() ?? true)}
       />

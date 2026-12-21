@@ -361,7 +361,7 @@ export function buildContractSignedNotificationEmail(params: {
       ${detailsBlockHtml(detailsRows)}
       ${
         pdfUrl
-          ? `<p style="margin:16px 0 0;font-size:15px;line-height:1.5;"><a href="${escapeHtml(pdfUrl)}" style="color:#9c4a2c;">Download the signed PDF</a></p>`
+          ? `<p style="margin:16px 0 0;font-size:15px;line-height:1.5;"><a href="${escapeHtml(pdfUrl)}" style="color:#141414;">Download the signed PDF</a></p>`
           : ''
       }
     `,
@@ -550,12 +550,12 @@ export function buildAbandonedCartEmail(params: {
       <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">${escapeHtml(copy.greeting(name))}</p>
       <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">${escapeHtml(copy.intro)}</p>
       ${detailsBlockHtml([[copy.sessionLabel, sessionType], ...(picked ? ([[copy.pickedLabel, picked]] as Array<[string, string]>) : [])])}
-      ${picked ? `<p style="margin:0 0 4px;font-size:13px;line-height:1.5;color:#7a7168;">${escapeHtml(copy.pickedNote)}</p>` : ''}
+      ${picked ? `<p style="margin:0 0 4px;font-size:13px;line-height:1.5;color:#737373;">${escapeHtml(copy.pickedNote)}</p>` : ''}
       ${discountCode ? `<p style="margin:12px 0 0;font-size:15px;line-height:1.5;font-weight:bold;">${escapeHtml(copy.discount(discountCode))}</p>` : ''}
       ${buttonHtml(copy.cta, bookUrl)}
       <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">${escapeHtml(copy.closing)}</p>
       <p style="margin:16px 0 0;font-size:15px;line-height:1.5;">${copy.signoff}</p>
-      <p style="margin:20px 0 0;font-size:12px;line-height:1.5;color:#7a7168;">${escapeHtml(copy.optOut)}</p>
+      <p style="margin:20px 0 0;font-size:12px;line-height:1.5;color:#737373;">${escapeHtml(copy.optOut)}</p>
     `,
   });
 
@@ -682,7 +682,7 @@ export function buildInvoiceEmail(params: {
       ${detailsBlockHtml(lines)}
       ${invoice.notes ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.5;white-space:pre-line;">${escapeHtml(invoice.notes)}</p>` : ''}
       ${buttonHtml(copy.cta, payUrl)}
-      ${slot ? `<p style="margin:0 0 12px;font-size:13px;line-height:1.5;color:#7a7168;">${escapeHtml(copy.slotNote)}</p>` : ''}
+      ${slot ? `<p style="margin:0 0 12px;font-size:13px;line-height:1.5;color:#737373;">${escapeHtml(copy.slotNote)}</p>` : ''}
       <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">${escapeHtml(copy.closing)}</p>
       <p style="margin:16px 0 0;font-size:15px;line-height:1.5;">${copy.signoff}</p>
     `,

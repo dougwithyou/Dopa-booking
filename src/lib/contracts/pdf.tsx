@@ -4,7 +4,7 @@ import type { Style } from '@react-pdf/types';
 import { contractMarkdownToBlocks, splitBoldForPdf, type PdfBlock } from './markdown';
 
 const styles = StyleSheet.create({
-  page: { padding: 48, fontSize: 11, color: '#221c17' },
+  page: { padding: 48, fontSize: 11, color: '#141414' },
   h1: { fontSize: 20, fontWeight: 700, marginBottom: 16 },
   h2: { fontSize: 16, fontWeight: 700, marginTop: 16, marginBottom: 8 },
   h3: { fontSize: 13, fontWeight: 700, marginTop: 14, marginBottom: 6 },

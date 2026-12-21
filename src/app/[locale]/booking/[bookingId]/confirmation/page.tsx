@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { MetaPixel } from '@/components/landing/MetaPixel';
 import { purchasePixel } from '@/lib/booking/pixel';
+import { BrandLogo } from '@/components/BrandLogo';
 
 /**
  * Simple bilingual "you're booked" confirmation. We don't have public read
@@ -22,7 +23,7 @@ export default async function ConfirmationPage({
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-parchment px-6 text-center">
       {pixel && <MetaPixel pixelId={pixel.pixelId} events={pixel.events} />}
 
-      <span className="font-display text-sm font-black uppercase tracking-[0.14em] text-clay">Dopa Studio</span>
+      <BrandLogo className="h-8 text-ink" />
       <h1 className="font-display text-4xl font-black text-ink">{t('title')}</h1>
       <p className="max-w-md font-body text-sm leading-relaxed text-ink/70">{t('body')}</p>
       <p className="font-body text-xs uppercase tracking-[0.14em] text-ink/40">

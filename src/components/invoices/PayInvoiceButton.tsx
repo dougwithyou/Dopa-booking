@@ -43,7 +43,7 @@ export function PayInvoiceButton({ token, label, processingLabel, errorLabel }: 
       >
         {loading ? processingLabel : label}
       </button>
-      {error && <p className="mt-3 font-body text-sm text-wine">{errorLabel}</p>}
+      {error && <p className="mt-3 font-body text-sm text-alert">{errorLabel}</p>}
     </div>
   );
 }

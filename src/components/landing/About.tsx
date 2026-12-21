@@ -28,7 +28,7 @@ export function About({
         </h2>
         <div className="space-y-4">
           {body.map((paragraph, i) => (
-            <p key={i} className="max-w-[46ch] font-body text-[15px] font-light leading-[1.85] text-[#3a322a]">
+            <p key={i} className="max-w-[46ch] font-body text-[15px] font-light leading-[1.85] text-[#3d3d3d]">
               {paragraph}
             </p>
           ))}

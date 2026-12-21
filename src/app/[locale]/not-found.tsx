@@ -1,12 +1,13 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export default async function LocaleNotFound() {
   const t = await getTranslations('notFound');
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-parchment px-6 text-center">
-      <span className="font-display text-sm font-black uppercase tracking-[0.14em] text-clay">Dopa Studio</span>
+      <BrandLogo className="h-8 text-ink" />
       <h1 className="font-display text-4xl font-black text-ink">{t('title')}</h1>
       <p className="max-w-md font-body text-sm leading-relaxed text-ink/70">{t('body')}</p>
       <Link

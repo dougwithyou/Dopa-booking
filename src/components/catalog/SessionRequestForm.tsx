@@ -101,7 +101,7 @@ export function SessionRequestForm({ locale, copy }: { locale: string; copy: Ses
         >
           {state === 'sending' ? copy.sending : copy.submit}
         </button>
-        {state === 'error' && <p className="mt-3 font-body text-sm text-wine">{copy.error}</p>}
+        {state === 'error' && <p className="mt-3 font-body text-sm text-alert">{copy.error}</p>}
       </div>
     </form>
   );

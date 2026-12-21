@@ -74,12 +74,12 @@ export function Closer({
   ctaLabel: string;
 }) {
   return (
-    <section id={sectionId} className="closer relative bg-clay px-[6vw] py-[120px] text-center text-[#f8f1e4] max-[600px]:py-20">
-      <span className="font-body text-[11px] font-semibold uppercase tracking-[0.28em] text-[#f8e6cf]">{eyebrow}</span>
+    <section id={sectionId} className="closer relative bg-clay px-[6vw] py-[120px] text-center text-[#fafafa] max-[600px]:py-20">
+      <span className="font-body text-[11px] font-semibold uppercase tracking-[0.28em] text-[#ededed]">{eyebrow}</span>
       <h2 className="mx-auto mt-4 max-w-[16ch] font-display text-[clamp(32px,5vw,58px)] font-black leading-[1.1]">
         {heading}
       </h2>
-      {body && <p className="mx-auto mb-10 mt-[18px] max-w-[48ch] font-body text-sm font-light text-[#f6e9d8]">{body}</p>}
+      {body && <p className="mx-auto mb-10 mt-[18px] max-w-[48ch] font-body text-sm font-light text-[#e8e8e8]">{body}</p>}
 
       {ticket && (
         <div className="relative mx-auto max-w-[420px] rounded-sm bg-parchment px-[26px] pb-[34px] pt-[30px] text-ink">

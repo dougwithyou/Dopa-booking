@@ -12,6 +12,7 @@ const config: Config = {
         moss: 'var(--moss)',
         gold: 'var(--gold)',
         wine: 'var(--wine)',
+        alert: 'var(--alert)',
       },
       fontFamily: {
         display: ['var(--font-poppins)', 'sans-serif'],

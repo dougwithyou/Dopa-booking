@@ -114,7 +114,7 @@ export function UpsellGrid({
         </div>
       )}
 
-      {error && <p className="mt-6 font-body text-sm text-wine">{error}</p>}
+      {error && <p className="mt-6 font-body text-sm text-alert">{error}</p>}
 
       <div className="mt-10 flex flex-wrap items-center gap-6">
         <button

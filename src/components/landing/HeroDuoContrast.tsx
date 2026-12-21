@@ -33,7 +33,7 @@ function parseColor(value: string): RGB | null {
   return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : null;
 }
 
-// Mirrors the hero's darkening gradient (Hero.tsx): rgba(20,15,12,a) with
+// Mirrors the hero's darkening gradient (Hero.tsx): rgba(0,0,0,a) with
 // a = 0.15 at the top, 0.05 at 35%, 0.85 at the bottom.
 function overlayAlpha(yFraction: number): number {
   if (yFraction <= 0.35) return 0.15 + (0.05 - 0.15) * (yFraction / 0.35);
@@ -113,9 +113,9 @@ export function HeroDuoContrast() {
         }
         const a = overlayAlpha((r.top + r.height / 2 - box.top) / box.height);
         const bg: RGB = [
-          (sr / n) * (1 - a) + 20 * a,
-          (sg / n) * (1 - a) + 15 * a,
-          (sb / n) * (1 - a) + 12 * a,
+          (sr / n) * (1 - a),
+          (sg / n) * (1 - a),
+          (sb / n) * (1 - a),
         ];
 
         const accentContrast = contrast(accent, bg);
