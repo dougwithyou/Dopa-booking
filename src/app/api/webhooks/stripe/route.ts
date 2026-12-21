@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import type Stripe from 'stripe';
 import { APP_METADATA_KEY, APP_METADATA_VALUE, getStripe } from '@/lib/stripe';
 import { markInvoicePaid } from '@/lib/invoices/server';
+import { fulfillGiftCard } from '@/lib/giftcards/server';
 import type { Locale } from '@/types/db';
 import {
   adminDb,
@@ -112,6 +113,14 @@ async function handleSessionCompleted(
   session: Stripe.Checkout.Session
 ): Promise<void> {
   const type = metadataString(session.metadata, 'type');
+
+  // Gift cards: create the one-use code and email the card. Idempotent, so a
+  // retried event (or the thank-you page getting there first) is harmless.
+  if (type === 'gift_card') {
+    if (session.payment_status === 'unpaid') return; // wait for async_payment_succeeded
+    await fulfillGiftCard(db, session);
+    return;
+  }
 
   // Invoices (admin-issued bills) are keyed by invoiceId, not bookingId.
   if (type === 'invoice') {
@@ -251,7 +260,7 @@ async function handleSessionExpired(
   const type = metadataString(session.metadata, 'type');
   // An abandoned invoice payment changes nothing: the invoice stays payable
   // and its booking keeps the slot until the admin voids it.
-  if (type === 'invoice') return;
+  if (type === 'invoice' || type === 'gift_card') return;
   const bookingId =
     metadataString(session.metadata, 'bookingId') ?? session.client_reference_id ?? undefined;
   if (!bookingId) return;

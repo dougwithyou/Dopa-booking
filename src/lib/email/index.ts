@@ -7,6 +7,8 @@ import {
   buildAbandonedCartEmail,
   buildAdminInvoicePaidEmail,
   buildAdminSessionRequestEmail,
+  buildAdminGiftCardEmail,
+  buildGiftCardEmail,
   buildSessionRequestAckEmail,
   buildInvoiceEmail,
   buildInvoicePaidEmail,
@@ -189,4 +191,39 @@ export async function sendSessionRequestEmails(params: {
     to: params.email,
     content: buildSessionRequestAckEmail({ ...params, locale: resolveLocale(params.locale) }),
   });
+}
+
+/**
+ * Gift card sale: the card with its code to the buyer (in the language they
+ * bought in) and a short notice to Doug. Fails soft like every send here.
+ */
+export async function sendGiftCardEmails(params: {
+  sessionId: string;
+  code: string;
+  recipientName: string;
+  fromName: string;
+  buyerName: string;
+  buyerEmail: string | null;
+  locale: Locale;
+  amountCents: number;
+}): Promise<void> {
+  const base = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') ?? '';
+  const cardUrl = `${base}/${params.locale}/gift-card/gracias?session_id=${encodeURIComponent(params.sessionId)}`;
+  if (params.buyerEmail) {
+    await sendEmailSafe({
+      to: params.buyerEmail,
+      content: buildGiftCardEmail({ ...params, cardUrl }),
+    });
+  } else {
+    console.error('[email] Gift card sold without a buyer email', { sessionId: params.sessionId });
+  }
+  const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
+  if (adminEmail) {
+    await sendEmailSafe({
+      to: adminEmail,
+      content: buildAdminGiftCardEmail({ ...params, currency: 'usd' }),
+    });
+  } else {
+    console.error('[email] Skipping admin gift card notice — ADMIN_NOTIFICATION_EMAIL is not set.');
+  }
 }

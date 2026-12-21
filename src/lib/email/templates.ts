@@ -897,3 +897,127 @@ export function buildSessionRequestAckEmail(params: {
   const text = [copy.greeting(params.firstName), '', copy.intro, '', ...rows.map(([l, v]) => `${l}: ${v}`), '', copy.closing, '', copy.signoff].join('\n');
   return { subject: copy.subject, html, text };
 }
+
+// ---------------------------------------------------------------------------
+// Christmas gift card (buyer-facing, bilingual) + admin notice
+// ---------------------------------------------------------------------------
+
+const giftCardCopy = {
+  es: {
+    subject: 'Tu gift card de Hi Dopa Studio',
+    heading: 'Tu gift card está lista',
+    greeting: (name: string) => `Hola ${name},`,
+    intro: (to: string) =>
+      `Gracias por regalar una mini sesión con nosotros. Aquí está la gift card para ${to}, con su código.`,
+    card: 'Válida para una mini sesión de exteriores',
+    includes: '20 minutos · hasta 5 personas · más de 10 fotos editadas',
+    to: 'Para',
+    from: 'De',
+    code: 'Código',
+    validUntil: 'Válida hasta',
+    validUntilValue: '31 de diciembre de 2027',
+    howTo:
+      'Para usarla, entran a book.hidopastudio.com, eligen su sesión de exteriores y escriben el código al pagar. Si prefieren una sesión más larga, la tarjeta cubre el valor de la mini sesión y pagan la diferencia.',
+    button: 'Ver e imprimir la tarjeta',
+    signoff: 'Feliz Navidad,<br>Hi Dopa Studio',
+  },
+  en: {
+    subject: 'Your Hi Dopa Studio gift card',
+    heading: 'Your gift card is ready',
+    greeting: (name: string) => `Hi ${name},`,
+    intro: (to: string) => `Thank you for gifting a mini session with us. Here is the gift card for ${to}, with its code.`,
+    card: 'Valid for one outdoor mini session',
+    includes: '20 minutes · up to 5 people · 10+ edited photos',
+    to: 'To',
+    from: 'From',
+    code: 'Code',
+    validUntil: 'Valid until',
+    validUntilValue: 'December 31, 2027',
+    howTo:
+      'To use it, they go to book.hidopastudio.com, choose an outdoor session and enter the code at checkout. If they prefer a longer session, the card covers the mini session and they pay the difference.',
+    button: 'View and print the card',
+    signoff: 'Merry Christmas,<br>Hi Dopa Studio',
+  },
+} as const;
+
+export function buildGiftCardEmail(params: {
+  locale: Locale;
+  buyerName: string;
+  recipientName: string;
+  fromName: string;
+  code: string;
+  cardUrl: string;
+}): EmailContent {
+  const copy = giftCardCopy[params.locale];
+  const name = params.buyerName.trim() || (params.locale === 'es' ? 'hola' : 'there');
+  const to = params.recipientName.trim() || (params.locale === 'es' ? 'tu persona especial' : 'your special someone');
+  const rows: Array<[string, string]> = [
+    [copy.to, params.recipientName || '—'],
+    [copy.from, params.fromName || '—'],
+    [copy.code, params.code],
+    [copy.validUntil, copy.validUntilValue],
+  ];
+  const cardHtml = `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#141414;border-radius:12px;margin:16px 0;">
+      <tr><td style="padding:24px 24px 20px;color:#ffffff;">
+        <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.2em;color:#9a9a9a;font-weight:bold;">GIFT CARD · NAVIDAD 2026</p>
+        <p style="margin:0;font-size:24px;font-weight:bold;letter-spacing:-0.01em;color:#ffffff;">${escapeHtml(copy.card)}</p>
+        <p style="margin:6px 0 18px;font-size:13px;color:#bdbdbd;">${escapeHtml(copy.includes)}</p>
+        <p style="margin:0;font-size:11px;letter-spacing:0.2em;color:#9a9a9a;font-weight:bold;">${escapeHtml(copy.code.toUpperCase())}</p>
+        <p style="margin:2px 0 0;font-size:26px;font-weight:bold;letter-spacing:0.04em;color:#ffffff;">${escapeHtml(params.code)}</p>
+      </td></tr>
+    </table>`;
+  const html = renderHtmlEmail({
+    preheading: copy.intro(to),
+    heading: copy.heading,
+    bodyHtml: `
+      <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">${escapeHtml(copy.greeting(name))}</p>
+      <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">${escapeHtml(copy.intro(to))}</p>
+      ${cardHtml}
+      ${detailsBlockHtml(rows)}
+      <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">${escapeHtml(copy.howTo)}</p>
+      ${buttonHtml(copy.button, params.cardUrl)}
+      <p style="margin:16px 0 0;font-size:15px;line-height:1.5;">${copy.signoff}</p>
+    `,
+  });
+  const text = [
+    copy.greeting(name),
+    '',
+    copy.intro(to),
+    '',
+    copy.card,
+    copy.includes,
+    ...rows.map(([l, v]) => `${l}: ${v}`),
+    '',
+    copy.howTo,
+    '',
+    `${copy.button}: ${params.cardUrl}`,
+  ].join('\n');
+  return { subject: copy.subject, html, text };
+}
+
+export function buildAdminGiftCardEmail(params: {
+  buyerName: string;
+  buyerEmail: string | null;
+  recipientName: string;
+  fromName: string;
+  code: string;
+  amountCents: number;
+  currency: string;
+}): EmailContent {
+  const amount = formatCurrency(params.amountCents, params.currency, 'en');
+  const who = params.buyerName.trim() || params.buyerEmail || 'Someone';
+  const summary = `Gift card sold: ${who}, ${amount}`;
+  const rows: Array<[string, string]> = [
+    ['Buyer', `${who}${params.buyerEmail ? ` (${params.buyerEmail})` : ''}`],
+    ['For', params.recipientName || '—'],
+    ['From', params.fromName || '—'],
+    ['Code', params.code],
+    ['Amount', amount],
+  ];
+  const html = renderHtmlEmail({
+    heading: 'Gift card sold',
+    bodyHtml: `<p style="margin:0 0 12px;font-size:15px;line-height:1.5;">${escapeHtml(summary)}. The code is already active in Discount codes (one use, until Dec 31, 2027).</p>${detailsBlockHtml(rows)}`,
+  });
+  return { subject: summary, html, text: [summary, '', ...rows.map(([l, v]) => `${l}: ${v}`)].join('\n') };
+}

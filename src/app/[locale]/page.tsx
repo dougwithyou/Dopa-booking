@@ -13,6 +13,7 @@ import { Photo } from '@/components/landing/Photo';
 import { LocaleSwitch } from '@/components/landing/LocaleSwitch';
 import { SessionRequestForm } from '@/components/catalog/SessionRequestForm';
 import { BrandLogo } from '@/components/BrandLogo';
+import { giftCardSalesOpen } from '@/lib/giftcards/config';
 
 export const dynamic = 'force-dynamic';
 
@@ -74,6 +75,25 @@ export default async function SessionCatalogPage({ params: { locale } }: { param
         </h1>
         <p className="mt-4 max-w-[46ch] font-body text-[15px] font-light leading-[1.7] text-[#474747]">{t('lead')}</p>
       </header>
+
+      {giftCardSalesOpen() && (
+        <a
+          href={`/${loc}/gift-card`}
+          className="mx-[6vw] mb-6 flex items-center justify-between gap-4 bg-ink px-6 py-5 text-white transition-colors hover:bg-wine"
+        >
+          <span>
+            <span className="block font-body text-[10px] font-semibold uppercase tracking-[0.24em] text-white/60">
+              {loc === 'es' ? 'Gift card · Navidad 2026' : 'Gift card · Christmas 2026'}
+            </span>
+            <span className="mt-1 block font-display text-lg font-extrabold">
+              {loc === 'es' ? 'Regala una mini sesión de exteriores' : 'Give an outdoor mini session'}
+            </span>
+          </span>
+          <span className="shrink-0 font-body text-xs font-semibold uppercase tracking-[0.14em]">
+            {loc === 'es' ? 'Ver gift card →' : 'See gift card →'}
+          </span>
+        </a>
+      )}
 
       {pages.length === 0 ? (
         <p className="px-[6vw] pb-10 font-body text-sm text-ink/70">{t('placeholderBody')}</p>
