@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
 /**
- * Admin copy convention for the signature "duo" split solid/outline word
- * treatment: wrap the emphasized word(s) in double asterisks, e.g.
+ * Admin copy convention (it used to drive a split solid/outline "duo" word
+ * treatment): emphasized word(s) are wrapped in double asterisks, e.g.
  *   "La luz de **otoño** no espera."
  * Renders as plain text if no `**...**` markers are present, so existing
  * copy never breaks. Used for any bilingual DB heading (`headline_*`,
@@ -11,16 +11,8 @@ import type { ReactNode } from 'react';
  */
 export function renderDuo(text: string): ReactNode {
   if (!text) return null;
-  const parts = text.split(/(\*\*[^*]+\*\*)/g).filter((part) => part.length > 0);
-  return parts.map((part, i) => {
-    const match = part.match(/^\*\*([^*]+)\*\*$/);
-    if (match) {
-      return (
-        <span key={i} className="duo" data-text={match[1]}>
-          {match[1]}
-        </span>
-      );
-    }
-    return <span key={i}>{part}</span>;
-  });
+  // Hi Dopa Studio: headings are solid all the way through. The `**...**`
+  // markers are still accepted (existing copy uses them) but no longer
+  // switch the marked word to the half-solid, half-outline style.
+  return text.replace(/\*\*([^*]+)\*\*/g, '$1');
 }
