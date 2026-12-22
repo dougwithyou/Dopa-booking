@@ -18,7 +18,7 @@ const COPY = {
     print: 'Imprimir o guardar como PDF',
     pendingTitle: 'Estamos confirmando tu pago',
     pendingBody: 'En cuanto Stripe lo confirme, te llega la gift card por email. Puedes recargar esta página en un minuto.',
-    how: 'Para usarla: entra a book.hidopastudio.com, elige tu sesión de exteriores y escribe el código al pagar. Vale solo para sesiones de fotos (primavera, verano, otoño, Navidad y familiares), no para eventos, a no más de 10 millas de DC.',
+    how: 'Para usarla: entra a book.hidopastudio.com, elige tu sesión de exteriores y escribe el código al pagar. Vale solo para sesiones de fotos (primavera, verano, otoño, Navidad y familiares), no para eventos, en uno de estos lugares de DC: Bishop’s Garden de la Catedral Nacional, Rock Creek Park, el Tidal Basin o los monumentos de DC.',
   },
   en: {
     title: 'Thank you! Your gift card is ready.',
@@ -26,7 +26,7 @@ const COPY = {
     print: 'Print or save as PDF',
     pendingTitle: "We're confirming your payment",
     pendingBody: 'As soon as Stripe confirms it, the gift card arrives by email. You can reload this page in a minute.',
-    how: 'To use it: go to book.hidopastudio.com, choose an outdoor session and enter the code at checkout. Photo sessions only (spring, summer, fall, Christmas and family), not events, within 10 miles of DC.',
+    how: 'To use it: go to book.hidopastudio.com, choose an outdoor session and enter the code at checkout. Photo sessions only (spring, summer, fall, Christmas and family), not events, at one of these DC locations: Bishop’s Garden at the National Cathedral, Rock Creek Park, the Tidal Basin or the DC monuments.',
   },
 } as const;
 

@@ -917,7 +917,7 @@ const giftCardCopy = {
     validUntil: 'Válida hasta',
     validUntilValue: '31 de diciembre de 2027',
     howTo:
-      'Para usarla, entran a book.hidopastudio.com, eligen su sesión de exteriores y escriben el código al pagar. Vale solo para sesiones de fotos (primavera, verano, otoño, Navidad y familiares), no para eventos, en lugares a no más de 10 millas de DC. Si prefieren una sesión más larga, la tarjeta cubre el valor de la mini sesión y pagan la diferencia.',
+      'Para usarla, entran a book.hidopastudio.com, eligen su sesión de exteriores y escriben el código al pagar. Vale solo para sesiones de fotos (primavera, verano, otoño, Navidad y familiares), no para eventos, en uno de estos lugares de DC: Bishop’s Garden de la Catedral Nacional, Rock Creek Park, el Tidal Basin o los monumentos de DC. Si prefieren una sesión más larga, la tarjeta cubre el valor de la mini sesión y pagan la diferencia.',
     button: 'Ver e imprimir la tarjeta',
     signoff: 'Feliz Navidad,<br>Hi Dopa Studio',
   },
@@ -934,7 +934,7 @@ const giftCardCopy = {
     validUntil: 'Valid until',
     validUntilValue: 'December 31, 2027',
     howTo:
-      'To use it, they go to book.hidopastudio.com, choose an outdoor session and enter the code at checkout. It is valid for photo sessions only (spring, summer, fall, Christmas and family), not events, at locations within 10 miles of DC. If they prefer a longer session, the card covers the mini session and they pay the difference.',
+      'To use it, they go to book.hidopastudio.com, choose an outdoor session and enter the code at checkout. It is valid for photo sessions only (spring, summer, fall, Christmas and family), not events, at one of these DC locations: Bishop’s Garden at the National Cathedral, Rock Creek Park, the Tidal Basin or the DC monuments. If they prefer a longer session, the card covers the mini session and they pay the difference.',
     button: 'View and print the card',
     signoff: 'Merry Christmas,<br>Hi Dopa Studio',
   },
