@@ -17,9 +17,9 @@ const COPY = {
     includesTitle: 'Incluye',
     includes: [
       'Sesión de 20 minutos en exteriores',
-      'En Bishop’s Garden (Catedral Nacional), Rock Creek Park, el Tidal Basin o los monumentos de DC',
+      'Un lugar a elegir: Bishop’s Garden (Catedral Nacional), National Mall o Rock Creek Park',
       'Hasta 5 personas',
-      'Más de 10 fotos editadas en galería digital',
+      '5 fotos editadas en galería digital',
       'Válida para sesiones hasta el 31 de diciembre de 2027',
       'Valor real de la sesión: $250',
     ],
@@ -30,7 +30,7 @@ const COPY = {
       'La persona reserva en book.hidopastudio.com y escribe el código al pagar.',
     ],
     terms:
-      'Solo para sesiones de fotos (primavera, verano, otoño, Navidad y familiares), no para eventos, en uno de estos lugares de DC: Bishop’s Garden de la Catedral Nacional, Rock Creek Park, el Tidal Basin o los monumentos de DC. Un solo uso, no canjeable por efectivo. Si prefieren una sesión más larga, la tarjeta cubre el valor de la mini sesión y pagan la diferencia. Sujeta a disponibilidad; si llueve, cambiamos la fecha sin costo.',
+      'Solo para sesiones de fotos (primavera, verano, otoño, Navidad y familiares), no para eventos, en un solo lugar a elegir: Bishop’s Garden (Catedral Nacional), el National Mall o Rock Creek Park. Un solo uso, no canjeable por efectivo. Si prefieren una sesión más larga, la tarjeta cubre el valor de la mini sesión y pagan la diferencia. Sujeta a disponibilidad; si llueve, cambiamos la fecha sin costo.',
     form: {
       recipientName: 'Para (quien la recibe)',
       fromName: 'De parte de',
@@ -54,9 +54,9 @@ const COPY = {
     includesTitle: 'Includes',
     includes: [
       '20-minute outdoor session',
-      'At Bishop’s Garden (National Cathedral), Rock Creek Park, the Tidal Basin or the DC monuments',
+      'One location of your choice: Bishop’s Garden (National Cathedral), National Mall or Rock Creek Park',
       'Up to 5 people',
-      '10+ edited photos in a digital gallery',
+      '5 edited photos in a digital gallery',
       'Valid for sessions until December 31, 2027',
       'Real value of the session: $250',
     ],
@@ -67,7 +67,7 @@ const COPY = {
       'They book at book.hidopastudio.com and enter the code at checkout.',
     ],
     terms:
-      'Photo sessions only (spring, summer, fall, Christmas and family), not events, at one of these DC locations: Bishop’s Garden at the National Cathedral, Rock Creek Park, the Tidal Basin or the DC monuments. One use, not redeemable for cash. If they prefer a longer session, the card covers the mini session and they pay the difference. Subject to availability; if it rains, we reschedule at no cost.',
+      'Photo sessions only (spring, summer, fall, Christmas and family), not events, at one location of your choice: Bishop’s Garden (National Cathedral), the National Mall or Rock Creek Park. One use, not redeemable for cash. If they prefer a longer session, the card covers the mini session and they pay the difference. Subject to availability; if it rains, we reschedule at no cost.',
     form: {
       recipientName: 'To (who receives it)',
       fromName: 'From',

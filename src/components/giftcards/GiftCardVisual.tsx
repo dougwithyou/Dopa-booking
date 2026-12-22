@@ -44,7 +44,7 @@ export function GiftCardVisual({
           </div>
           <div className="font-display text-[length:3.4cqw] font-extrabold leading-tight">{es ? 'de exteriores' : 'outdoors'}</div>
           <div className="mt-[0.5cqw] font-body text-[length:2.1cqw] text-white/60">
-            {es ? '20 minutos · Hasta 5 personas · Más de 10 fotos editadas' : '20 minutes · Up to 5 people · 10+ edited photos'}
+            {es ? '20 minutos · Hasta 5 personas · 5 fotos editadas' : '20 minutes · Up to 5 people · 5 edited photos'}
           </div>
           <div className="mt-auto grid grid-cols-[1fr_1fr_1.4fr] gap-[4%]">
             {field(es ? 'Para' : 'To', recipientName)}

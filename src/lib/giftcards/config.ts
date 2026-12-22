@@ -17,7 +17,7 @@ export const GIFT_CARD = {
   codePrefix: 'DOPA26-',
   minutes: 20,
   maxPeople: 5,
-  photos: 10,
+  photos: 5,
 } as const;
 
 export function giftCardSalesOpen(at: number = Date.now()): boolean {
